@@ -40,7 +40,12 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ currentPath }) => {
     // 2. Standard Meta Tags
     setMetaTag('description', seo.description);
     setMetaTag('keywords', seo.keywords);
-    setMetaTag('robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+    setMetaTag(
+      'robots',
+      seo.noindex
+        ? 'noindex, nofollow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    );
     setMetaTag('author', BRAND_NAME);
 
     // 3. Canonical URL

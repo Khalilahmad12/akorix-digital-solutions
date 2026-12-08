@@ -1,4 +1,4 @@
-import { SERVICES_DATA, getServiceBySlug } from '../../data/services';
+import { normalizePathname, getValidServiceFromPath } from '../../utils/routes';
 
 export interface BreadcrumbItem {
   name: string;
@@ -28,6 +28,7 @@ export interface PageSEO {
   twitterImage: string;
   twitterImageAlt: string;
   breadcrumbs: BreadcrumbItem[];
+  noindex?: boolean;
   schemaType?: string;
   serviceData?: {
     name: string;
@@ -135,13 +136,12 @@ const SERVICE_SEO_MAP: Record<string, {
 
 export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
   const baseUrl = resolveBaseUrl(customBaseUrl);
-  const cleanPath = pathname.split('?')[0].split('#')[0];
+  const cleanPath = normalizePathname(pathname);
   const ogImage = `${baseUrl}/og-image.png`;
 
   // 1. Individual Service Pages (/services/:slug)
   if (cleanPath.startsWith('/services/') && cleanPath.length > '/services/'.length) {
-    const slug = cleanPath.replace('/services/', '').replace(/\/$/, '');
-    const service = getServiceBySlug(slug);
+    const service = getValidServiceFromPath(cleanPath);
 
     if (service) {
       const canonical = `${baseUrl}/services/${service.slug}`;
@@ -367,9 +367,8 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
       };
     }
 
-    // Default: Home Page ('/' or any unmatched path)
-    case '/':
-    default: {
+    // Home Page ('/')
+    case '/': {
       const canonical = `${baseUrl}/`;
       const title = `${BRAND_NAME} | Digital Solutions & Web Agency`;
       const description = `AKorix Digital Solutions builds high-performance web applications, UI/UX designs, e-commerce stores, SEO strategies, and AI automations. Get a free quote today.`;
@@ -390,6 +389,40 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         ogImageType: 'image/png',
         ogImageAlt: `${title} - ${BRAND_NAME}`,
         ogUrl: canonical,
+        ogType: 'website',
+        ogSiteName: BRAND_NAME,
+        twitterCard: 'summary_large_image',
+        twitterTitle: title,
+        twitterDescription: description,
+        twitterImage: ogImage,
+        twitterImageAlt: `${title} - ${BRAND_NAME}`,
+        breadcrumbs: [{ name: 'Home', url: `${baseUrl}/` }],
+      };
+    }
+
+    // 404 Not Found for genuinely invalid routes
+    default: {
+      const canonical = `${baseUrl}/`;
+      const title = `Page Not Found (404) | ${BRAND_NAME}`;
+      const description = `The requested page could not be found on ${BRAND_NAME}. Explore our web development, UI/UX design, e-commerce, and digital marketing services.`;
+      const keywords = CORE_BRAND_KEYWORDS;
+
+      return {
+        title,
+        description,
+        keywords,
+        canonical,
+        noindex: true,
+        ogTitle: title,
+        ogDescription: description,
+        ogImage,
+        ogImageUrl: ogImage,
+        ogImageSecureUrl: ogImage,
+        ogImageWidth: '1200',
+        ogImageHeight: '630',
+        ogImageType: 'image/png',
+        ogImageAlt: `${title} - ${BRAND_NAME}`,
+        ogUrl: `${baseUrl}${cleanPath}`,
         ogType: 'website',
         ogSiteName: BRAND_NAME,
         twitterCard: 'summary_large_image',

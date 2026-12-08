@@ -5,6 +5,7 @@ import { fileURLToPath } from "url";
 import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
 import { getPageSEO, BRAND_NAME } from "./src/components/seo/seoData";
+import { isValidRoute, normalizePathname } from "./src/utils/routes";
 
 dotenv.config();
 
@@ -60,6 +61,10 @@ function injectMetaTags(html: string, req: express.Request): string {
   // Replace standard tags
   updated = updated.replace(/<meta\s+name="description"\s+content="[^"]*"\s*\/?>/i, `<meta name="description" content="${seo.description}" />`);
   updated = updated.replace(/<meta\s+name="keywords"\s+content="[^"]*"\s*\/?>/i, `<meta name="keywords" content="${seo.keywords}" />`);
+  updated = updated.replace(
+    /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i,
+    `<meta name="robots" content="${seo.noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}" />`
+  );
   updated = updated.replace(/<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i, `<link rel="canonical" href="${seo.canonical}" />`);
 
   // Replace OG tags
@@ -201,17 +206,27 @@ async function startServer() {
     app.use(async (req, res, next) => {
       const isHtmlRequest =
         req.method === "GET" &&
-        (req.headers.accept?.includes("text/html") || req.path === "/" || !req.path.includes(".")) &&
+        !req.path.startsWith("/api/") &&
         !req.path.startsWith("/@") &&
         !req.path.startsWith("/src") &&
-        !req.path.startsWith("/node_modules");
+        !req.path.startsWith("/node_modules") &&
+        !req.path.includes(".") &&
+        (req.headers.accept?.includes("text/html") || req.path === "/" || !req.path.includes("."));
 
       if (isHtmlRequest) {
         try {
+          const normalized = normalizePathname(req.path);
+          if (req.path.length > 1 && req.path.endsWith("/") && isValidRoute(normalized)) {
+            const queryIdx = req.originalUrl.indexOf("?");
+            const query = queryIdx !== -1 ? req.originalUrl.slice(queryIdx) : "";
+            return res.redirect(308, normalized + query);
+          }
+
+          const statusCode = isValidRoute(normalized) ? 200 : 404;
           const rawHtml = fs.readFileSync(path.join(process.cwd(), "index.html"), "utf-8");
           const transformed = await vite.transformIndexHtml(req.originalUrl || req.url, rawHtml);
           const enriched = injectMetaTags(transformed, req);
-          res.setHeader("Content-Type", "text/html; charset=utf-8");
+          res.status(statusCode).setHeader("Content-Type", "text/html; charset=utf-8");
           return res.send(enriched);
         } catch (err) {
           return next(err);
@@ -225,14 +240,29 @@ async function startServer() {
     const distPath = path.join(process.cwd(), "dist");
     app.use(express.static(distPath));
     app.get("*", (req, res) => {
+      if (req.path.startsWith("/api/")) {
+        return res.status(404).json({ error: "API endpoint not found." });
+      }
+      if (req.path.includes(".")) {
+        return res.status(404).send("Not Found");
+      }
+
+      const normalized = normalizePathname(req.path);
+      if (req.path.length > 1 && req.path.endsWith("/") && isValidRoute(normalized)) {
+        const queryIdx = req.originalUrl.indexOf("?");
+        const query = queryIdx !== -1 ? req.originalUrl.slice(queryIdx) : "";
+        return res.redirect(308, normalized + query);
+      }
+
+      const statusCode = isValidRoute(normalized) ? 200 : 404;
       try {
         const indexPath = path.join(distPath, "index.html");
         const html = fs.readFileSync(indexPath, "utf-8");
         const enriched = injectMetaTags(html, req);
-        res.setHeader("Content-Type", "text/html; charset=utf-8");
+        res.status(statusCode).setHeader("Content-Type", "text/html; charset=utf-8");
         res.send(enriched);
       } catch (_e) {
-        res.sendFile(path.join(distPath, "index.html"));
+        res.status(statusCode).sendFile(path.join(distPath, "index.html"));
       }
     });
   }

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Navbar, Footer, FloatingWhatsApp } from './components/layout';
+import { Navbar, Footer, FloatingWhatsApp, NotFoundPage } from './components/layout';
 import {
   Hero,
   TrustSection,
@@ -17,19 +17,16 @@ import { ProcessPage } from './components/process';
 import { ContactPage } from './components/contact';
 import { ServicesPage, SingleServicePage } from './components/services';
 import { SEOHead } from './components/seo';
-import { getServiceBySlug } from './data/services';
+import {
+  normalizePathname,
+  getValidServiceFromPath,
+  isValidRoute,
+} from './utils/routes';
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(() => {
     if (typeof window !== 'undefined') {
-      const pathname = window.location.pathname;
-      if (pathname === '/about') return '/about';
-      if (pathname === '/projects') return '/projects';
-      if (pathname === '/process') return '/process';
-      if (pathname === '/contact') return '/contact';
-      if (pathname === '/services') return '/services';
-      if (pathname.startsWith('/services/')) return pathname;
-      return '/';
+      return normalizePathname(window.location.pathname);
     }
     return '/';
   });
@@ -37,19 +34,25 @@ export default function App() {
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
   const [contactInitialMsg, setContactInitialMsg] = useState('');
 
+  // Canonicalize trailing slashes on valid routes without adding a history entry
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const rawPathname = window.location.pathname;
+    const normalized = normalizePathname(rawPathname);
+    if (rawPathname !== normalized && isValidRoute(normalized)) {
+      window.history.replaceState(
+        {},
+        '',
+        normalized + window.location.search + window.location.hash
+      );
+    }
+  }, []);
+
   // Handle browser back/forward buttons
   useEffect(() => {
     const handlePopState = () => {
-      const pathname = window.location.pathname;
-      let path = '/';
-      if (pathname === '/about') path = '/about';
-      else if (pathname === '/projects') path = '/projects';
-      else if (pathname === '/process') path = '/process';
-      else if (pathname === '/contact') path = '/contact';
-      else if (pathname === '/services') path = '/services';
-      else if (pathname.startsWith('/services/')) path = pathname;
-
-      setCurrentPath(path);
+      const normalized = normalizePathname(window.location.pathname);
+      setCurrentPath(normalized);
 
       if (window.location.hash) {
         const id = window.location.hash.replace('#', '');
@@ -57,6 +60,8 @@ export default function App() {
           const el = document.getElementById(id);
           if (el) el.scrollIntoView({ behavior: 'smooth' });
         }, 100);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
       }
     };
 
@@ -66,20 +71,14 @@ export default function App() {
 
   // Navigation function for switching routes and/or scrolling to sections
   const handleNavigate = useCallback((path: string, hash?: string) => {
-    let normalizedPath = '/';
-    if (path === '/about') normalizedPath = '/about';
-    else if (path === '/projects') normalizedPath = '/projects';
-    else if (path === '/process') normalizedPath = '/process';
-    else if (path === '/contact') normalizedPath = '/contact';
-    else if (path === '/services') normalizedPath = '/services';
-    else if (path.startsWith('/services/')) normalizedPath = path;
-
+    const normalizedPath = normalizePathname(path);
     const targetUrl = normalizedPath + (hash ? `#${hash}` : '');
+    const currentFull = window.location.pathname + window.location.hash;
 
-    if (window.location.pathname !== normalizedPath || (hash && window.location.hash !== `#${hash}`)) {
+    if (currentFull !== targetUrl) {
       window.history.pushState({}, '', targetUrl);
     }
-    
+
     setCurrentPath(normalizedPath);
 
     if (hash) {
@@ -173,28 +172,19 @@ export default function App() {
         <main>
           <ServicesPage onNavigate={handleNavigate} />
         </main>
-      ) : currentPath.startsWith('/services/') ? (
+      ) : currentPath.startsWith('/services/') && getValidServiceFromPath(currentPath) ? (
         <main>
-          {(() => {
-            const slug = currentPath.replace('/services/', '').replace(/\/$/, '');
-            const service = getServiceBySlug(slug);
-            if (service) {
-              return (
-                <SingleServicePage
-                  service={service}
-                  onNavigate={handleNavigate}
-                  onOpenContact={(msg?: string) => handleOpenContactPage(msg)}
-                />
-              );
-            }
-            return <ServicesPage onNavigate={handleNavigate} />;
-          })()}
+          <SingleServicePage
+            service={getValidServiceFromPath(currentPath)!}
+            onNavigate={handleNavigate}
+            onOpenContact={(msg?: string) => handleOpenContactPage(msg)}
+          />
         </main>
       ) : currentPath === '/contact' ? (
         <main>
           <ContactPage initialMessage={contactInitialMsg} />
         </main>
-      ) : (
+      ) : currentPath === '/' ? (
         <main>
           <Hero
             onOpenProjects={() => {
@@ -243,6 +233,10 @@ export default function App() {
           <ContactSection
             initialMessage={contactInitialMsg}
           />
+        </main>
+      ) : (
+        <main>
+          <NotFoundPage onNavigate={handleNavigate} />
         </main>
       )}
 
