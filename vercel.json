@@ -1,22 +1,4 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "trailingSlash": false,
-  "rewrites": [
-    { "source": "/about", "destination": "/index.html" },
-    { "source": "/services", "destination": "/index.html" },
-    { "source": "/projects", "destination": "/index.html" },
-    { "source": "/process", "destination": "/index.html" },
-    { "source": "/contact", "destination": "/index.html" },
-    { "source": "/services/web-development", "destination": "/index.html" },
-    { "source": "/services/ui-ux", "destination": "/index.html" },
-    { "source": "/services/ecommerce", "destination": "/index.html" },
-    { "source": "/services/wordpress", "destination": "/index.html" },
-    { "source": "/services/shopify", "destination": "/index.html" },
-    { "source": "/services/app-development", "destination": "/index.html" },
-    { "source": "/services/seo", "destination": "/index.html" },
-    { "source": "/services/digital-marketing", "destination": "/index.html" },
-    { "source": "/services/graphics-design", "destination": "/index.html" },
-    { "source": "/services/video-editing", "destination": "/index.html" },
-    { "source": "/services/ai-automation", "destination": "/index.html" }
-  ]
+  "trailingSlash": false
 }

@@ -54,23 +54,6 @@ export function resolveBaseUrl(customBaseUrl?: string): string {
 export const SITE_URL = OFFICIAL_PRODUCTION_URL;
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
 
-// Primary keyword dictionary
-const CORE_BRAND_KEYWORDS = [
-  'AKorix Digital Solutions',
-  'Digital Solutions Agency',
-  'Web Development Agency',
-  'Custom Website Development',
-  'UI/UX Design',
-  'E-Commerce Development',
-  'WordPress Development',
-  'Shopify Development',
-  'Mobile App Development',
-  'SEO Services',
-  'Digital Marketing Services',
-  'AI Automation',
-  'AI Agents',
-].join(', ');
-
 // Tailored service metadata mapping
 const SERVICE_SEO_MAP: Record<string, {
   title: string;
@@ -79,58 +62,58 @@ const SERVICE_SEO_MAP: Record<string, {
 }> = {
   'web-development': {
     title: `Web Development Services | ${BRAND_NAME}`,
-    description: 'Custom full-stack web development services built with React, Next.js, and modern tech. High speed, robust security, and SEO optimization for your business.',
-    keywords: `Professional Web Development Services, Custom Website Development, Full-Stack Web Development, Responsive Website Development, React Web Development, Next.js Development, Web Development Agency, ${CORE_BRAND_KEYWORDS}`,
+    description: 'Custom full-stack web development services built with React, Next.js, and modern tech for speed, security, and SEO readiness.',
+    keywords: 'Web Development Services, Custom Website Development, Full-Stack Web Development, React Web Development, Next.js Development',
   },
   'ui-ux': {
     title: `UI/UX Design Services | ${BRAND_NAME}`,
-    description: 'Human-centered UI/UX design services, interactive prototypes, and scalable Figma design systems crafted to elevate user retention and maximize conversions.',
-    keywords: `UI/UX Design Services, Website UI/UX Design, User Interface Design, User Experience Design, Figma Design Systems, Interactive Prototyping, Usability Testing, ${CORE_BRAND_KEYWORDS}`,
+    description: 'Human-centered UI/UX design services, interactive prototypes, and scalable Figma design systems built to improve usability and conversion.',
+    keywords: 'UI/UX Design Services, Website UI/UX Design, User Interface Design, User Experience Design, Figma Design Systems, Interactive Prototyping',
   },
   'ecommerce': {
     title: `E-Commerce Website Development | ${BRAND_NAME}`,
-    description: 'Scalable e-commerce website development with secure checkout, payment gateways, and high-converting storefronts engineered to maximize your online sales.',
-    keywords: `E-Commerce Website Development, Online Store Development, Custom E-Commerce Solutions, Payment Gateway Integration, WooCommerce Development, High Converting Storefronts, ${CORE_BRAND_KEYWORDS}`,
+    description: 'Custom e-commerce website development with Shopify, WooCommerce, or headless checkout designed for secure payments and higher online sales.',
+    keywords: 'E-Commerce Website Development, Online Store Development, WooCommerce Development, Shopify E-Commerce, Custom Checkout',
   },
   'wordpress': {
     title: `WordPress Website Development | ${BRAND_NAME}`,
-    description: 'Custom WordPress website development, responsive theme designs, and secure CMS solutions tailored for speed, search visibility, and seamless editing.',
-    keywords: `WordPress Website Development, Custom WordPress Development, WordPress Website Design, WordPress Speed Optimization, Custom WordPress Theme, Secure CMS, ${CORE_BRAND_KEYWORDS}`,
+    description: 'Custom WordPress themes, Elementor and Gutenberg builds, and secure CMS solutions tailored for performance, search visibility, and easy editing.',
+    keywords: 'WordPress Website Development, Custom WordPress Themes, Elementor Development, Gutenberg Builds, WordPress CMS',
   },
   'shopify': {
     title: `Shopify Development Services | ${BRAND_NAME}`,
-    description: 'Professional Shopify development services, custom theme builds, and app integrations engineered for lightning-fast speeds and high e-commerce conversion.',
-    keywords: `Shopify Development Services, Shopify Store Development, Custom Shopify Theme, Shopify App Integration, Shopify E-Commerce Agency, High Speed Shopify, ${CORE_BRAND_KEYWORDS}`,
+    description: 'Custom Shopify storefronts, theme customizations, and private app integrations built for fast page loads and smooth e-commerce conversion.',
+    keywords: 'Shopify Development Services, Custom Shopify Storefronts, Shopify Theme Customization, Shopify App Integration',
   },
   'app-development': {
     title: `Mobile App Development Services | ${BRAND_NAME}`,
-    description: 'Custom iOS and Android mobile app development with React Native and modern backends. High-performance, intuitive user interfaces built for scale.',
-    keywords: `Mobile App Development Services, iOS App Development, Android App Development, Cross-Platform App Development, React Native Apps, Scalable Mobile Backends, ${CORE_BRAND_KEYWORDS}`,
+    description: 'Cross-platform iOS and Android mobile app development with React Native and modern backends designed for fluid performance and usability.',
+    keywords: 'Mobile App Development Services, iOS App Development, Android App Development, Cross-Platform Apps, React Native Development',
   },
   'seo': {
-    title: `Search Engine Optimization Services | AKorix Digital`,
-    description: 'Results-driven technical SEO services, keyword research, on-page optimization, and audit strategies designed to grow organic search rankings and traffic.',
-    keywords: `Search Engine Optimization Services, Technical SEO Services, On-Page SEO Optimization, Keyword Research, Search Ranking Strategy, Organic Traffic Growth, SEO Audit, ${CORE_BRAND_KEYWORDS}`,
+    title: `SEO & Technical SEO Services | ${BRAND_NAME}`,
+    description: 'Technical, on-page, and off-page SEO services, keyword research, and site audits designed to improve search visibility and organic traffic.',
+    keywords: 'SEO Services, Technical SEO Services, On-Page SEO, Off-Page SEO, Keyword Research, SEO Audit',
   },
   'digital-marketing': {
     title: `Digital Marketing Services | ${BRAND_NAME}`,
-    description: 'Strategic digital marketing services including paid ads, social media marketing, content strategies, and analytics to generate qualified leads and sales.',
-    keywords: `Digital Marketing Services, Social Media Marketing, PPC Campaign Management, Performance Marketing, Lead Generation Services, Brand Growth Strategy, ${CORE_BRAND_KEYWORDS}`,
+    description: 'Data-driven digital marketing campaigns, social media ads, and PPC funnels designed to attract qualified leads and support measurable ROI.',
+    keywords: 'Digital Marketing Services, Social Media Ads, PPC Campaigns, Lead Generation, Digital Marketing Strategy',
   },
   'graphics-design': {
     title: `Graphic Design Services | ${BRAND_NAME}`,
-    description: 'Creative graphic design services, visual brand identity systems, marketing collateral, and digital assets tailored to make your business stand out.',
-    keywords: `Graphic Design Services, Visual Brand Identity, Logo Design, Marketing Collateral Design, Digital Graphics, Vector Assets, Brand Style Guides, ${CORE_BRAND_KEYWORDS}`,
+    description: 'Visual branding, logo design, social media kits, and marketing materials crafted to give your business a clear, cohesive brand identity.',
+    keywords: 'Graphic Design Services, Visual Branding, Logo Design, Social Media Kits, Marketing Materials',
   },
   'video-editing': {
     title: `Video Editing Services | ${BRAND_NAME}`,
-    description: 'Professional video editing services, commercial motion graphics, and social media video ads engineered to engage audiences and boost brand awareness.',
-    keywords: `Video Editing Services, Commercial Motion Graphics, Social Media Video Ads, Promotional Video Production, YouTube Video Editing, Video Post Production, ${CORE_BRAND_KEYWORDS}`,
+    description: 'Professional video editing, motion graphics, color grading, and social media reels produced to keep audiences engaged across platforms.',
+    keywords: 'Video Editing Services, Motion Graphics, Color Grading, Social Media Reels, Video Post Production',
   },
   'ai-automation': {
     title: `AI Automation & AI Agents | ${BRAND_NAME}`,
-    description: 'Intelligent AI automation services and custom AI agent development designed to streamline workflows, reduce manual overhead, and accelerate business growth.',
-    keywords: `AI Automation Services, AI Agent Development, Intelligent Workflow Automation, Business AI Solutions, Chatbot Development, LLM Integration, Automated Workflows, ${CORE_BRAND_KEYWORDS}`,
+    description: 'Custom LLM integrations, AI chatbots, automated workflows, and agentic tools built to streamline operations and improve business efficiency.',
+    keywords: 'AI Automation Services, AI Agent Development, LLM Integration, AI Chatbots, Automated Workflows',
   },
 };
 
@@ -147,8 +130,8 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
       const canonical = `${baseUrl}/services/${service.slug}`;
       const tailored = SERVICE_SEO_MAP[service.slug] || {
         title: `${service.name} Services | ${BRAND_NAME}`,
-        description: `${BRAND_NAME} delivers expert ${service.name.toLowerCase()} solutions, combining high performance, custom engineering, and measurable business growth.`,
-        keywords: `${service.name}, ${service.name} AKorix Digital Solutions, custom ${service.name.toLowerCase()}, ${CORE_BRAND_KEYWORDS}`,
+        description: `${BRAND_NAME} delivers ${service.name.toLowerCase()} solutions built for performance, reliability, and business growth.`,
+        keywords: `${service.name}, ${BRAND_NAME}`,
       };
 
       return {
@@ -164,7 +147,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         ogImageWidth: '1200',
         ogImageHeight: '630',
         ogImageType: 'image/png',
-        ogImageAlt: `${tailored.title} - ${BRAND_NAME}`,
+        ogImageAlt: tailored.title,
         ogUrl: canonical,
         ogType: 'website',
         ogSiteName: BRAND_NAME,
@@ -172,7 +155,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         twitterTitle: tailored.title,
         twitterDescription: tailored.description,
         twitterImage: ogImage,
-        twitterImageAlt: `${tailored.title} - ${BRAND_NAME}`,
+        twitterImageAlt: tailored.title,
         breadcrumbs: [
           { name: 'Home', url: `${baseUrl}/` },
           { name: 'Services', url: `${baseUrl}/services` },
@@ -194,9 +177,9 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
   switch (cleanPath) {
     case '/about': {
       const canonical = `${baseUrl}/about`;
-      const title = `About AKorix Digital Solutions | Digital Solutions Agency`;
-      const description = `Learn about AKorix Digital Solutions, a modern digital agency specializing in custom web engineering, UI/UX design, e-commerce, and scalable business tech.`;
-      const keywords = `About AKorix Digital Solutions, Digital Solutions Agency Team, Web Development Agency, Software Engineering Company, Digital Product Specialists, Full-Stack Developers, ${CORE_BRAND_KEYWORDS}`;
+      const title = `About ${BRAND_NAME} | Web & Digital Agency`;
+      const description = `Learn about ${BRAND_NAME}, a digital agency focused on custom web development, UI/UX design, e-commerce, and scalable business technology.`;
+      const keywords = 'About AKorix Digital Solutions, Digital Agency Team, Web Development Agency';
 
       return {
         title,
@@ -211,7 +194,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         ogImageWidth: '1200',
         ogImageHeight: '630',
         ogImageType: 'image/png',
-        ogImageAlt: `${title} - ${BRAND_NAME}`,
+        ogImageAlt: title,
         ogUrl: canonical,
         ogType: 'website',
         ogSiteName: BRAND_NAME,
@@ -219,7 +202,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         twitterTitle: title,
         twitterDescription: description,
         twitterImage: ogImage,
-        twitterImageAlt: `${title} - ${BRAND_NAME}`,
+        twitterImageAlt: title,
         breadcrumbs: [
           { name: 'Home', url: `${baseUrl}/` },
           { name: 'About', url: canonical },
@@ -230,8 +213,8 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
     case '/services': {
       const canonical = `${baseUrl}/services`;
       const title = `Professional Digital Services | ${BRAND_NAME}`;
-      const description = `Explore expert digital services from AKorix Digital Solutions: custom web development, UI/UX design, WordPress, Shopify, mobile apps, SEO, and AI automation.`;
-      const keywords = `Digital Services, Web Development Services, E-Commerce Development, Shopify Services, WordPress Development, SEO Services, UI/UX Design, AI Automation, ${CORE_BRAND_KEYWORDS}`;
+      const description = `Explore digital services from ${BRAND_NAME}: custom web development, UI/UX design, WordPress, Shopify, mobile apps, SEO, and AI automation.`;
+      const keywords = 'Digital Services, Web Development, UI/UX Design, E-Commerce, WordPress, Shopify, Mobile Apps, SEO, AI Automation';
 
       return {
         title,
@@ -246,7 +229,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         ogImageWidth: '1200',
         ogImageHeight: '630',
         ogImageType: 'image/png',
-        ogImageAlt: `${title} - ${BRAND_NAME}`,
+        ogImageAlt: title,
         ogUrl: canonical,
         ogType: 'website',
         ogSiteName: BRAND_NAME,
@@ -254,7 +237,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         twitterTitle: title,
         twitterDescription: description,
         twitterImage: ogImage,
-        twitterImageAlt: `${title} - ${BRAND_NAME}`,
+        twitterImageAlt: title,
         breadcrumbs: [
           { name: 'Home', url: `${baseUrl}/` },
           { name: 'Services', url: canonical },
@@ -265,8 +248,8 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
     case '/projects': {
       const canonical = `${baseUrl}/projects`;
       const title = `Projects & Case Studies | ${BRAND_NAME}`;
-      const description = `Explore our portfolio of web applications, e-commerce stores, and digital solutions delivered for growing businesses worldwide. View our latest case studies.`;
-      const keywords = `AKorix Projects, Digital Portfolio, Web Development Case Studies, E-Commerce Portfolio, Client Success Stories, Full-Stack Portfolio, ${CORE_BRAND_KEYWORDS}`;
+      const description = `Explore our portfolio of web applications, e-commerce stores, and digital solutions built for growing businesses. View our latest case studies.`;
+      const keywords = 'AKorix Projects, Digital Portfolio, Web Development Case Studies, E-Commerce Portfolio';
 
       return {
         title,
@@ -281,7 +264,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         ogImageWidth: '1200',
         ogImageHeight: '630',
         ogImageType: 'image/png',
-        ogImageAlt: `${title} - ${BRAND_NAME}`,
+        ogImageAlt: title,
         ogUrl: canonical,
         ogType: 'website',
         ogSiteName: BRAND_NAME,
@@ -289,7 +272,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         twitterTitle: title,
         twitterDescription: description,
         twitterImage: ogImage,
-        twitterImageAlt: `${title} - ${BRAND_NAME}`,
+        twitterImageAlt: title,
         breadcrumbs: [
           { name: 'Home', url: `${baseUrl}/` },
           { name: 'Projects', url: canonical },
@@ -300,8 +283,8 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
     case '/process': {
       const canonical = `${baseUrl}/process`;
       const title = `Our Development Process | ${BRAND_NAME}`;
-      const description = `Discover the agile delivery process at AKorix Digital Solutions: transparent discovery, UX design, robust engineering, QA testing, and seamless deployment.`;
-      const keywords = `Development Process, Agile Web Development Workflow, Software Engineering Methodology, Quality Assurance, Transparent Project Delivery, ${CORE_BRAND_KEYWORDS}`;
+      const description = `Discover the step-by-step delivery process at ${BRAND_NAME}: discovery, UI/UX design, engineering, QA testing, and seamless deployment.`;
+      const keywords = 'Development Process, Web Development Workflow, UI/UX Design Process, QA Testing, Project Delivery';
 
       return {
         title,
@@ -316,7 +299,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         ogImageWidth: '1200',
         ogImageHeight: '630',
         ogImageType: 'image/png',
-        ogImageAlt: `${title} - ${BRAND_NAME}`,
+        ogImageAlt: title,
         ogUrl: canonical,
         ogType: 'website',
         ogSiteName: BRAND_NAME,
@@ -324,7 +307,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         twitterTitle: title,
         twitterDescription: description,
         twitterImage: ogImage,
-        twitterImageAlt: `${title} - ${BRAND_NAME}`,
+        twitterImageAlt: title,
         breadcrumbs: [
           { name: 'Home', url: `${baseUrl}/` },
           { name: 'Process', url: canonical },
@@ -335,8 +318,8 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
     case '/contact': {
       const canonical = `${baseUrl}/contact`;
       const title = `Contact Us & Get a Quote | ${BRAND_NAME}`;
-      const description = `Get in touch with AKorix Digital Solutions for a free consultation or custom project estimate. Let's discuss your web, design, or digital marketing goals.`;
-      const keywords = `Contact AKorix Digital Solutions, Hire Web Developers, Free Project Consultation, Custom Website Quote, Digital Agency Contact, Start a Project, ${CORE_BRAND_KEYWORDS}`;
+      const description = `Get in touch with ${BRAND_NAME} for a free consultation or custom project estimate. Let's discuss your web, design, or digital marketing goals.`;
+      const keywords = 'Contact AKorix Digital Solutions, Free Consultation, Project Estimate, Custom Website Quote';
 
       return {
         title,
@@ -351,7 +334,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         ogImageWidth: '1200',
         ogImageHeight: '630',
         ogImageType: 'image/png',
-        ogImageAlt: `${title} - ${BRAND_NAME}`,
+        ogImageAlt: title,
         ogUrl: canonical,
         ogType: 'website',
         ogSiteName: BRAND_NAME,
@@ -359,7 +342,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         twitterTitle: title,
         twitterDescription: description,
         twitterImage: ogImage,
-        twitterImageAlt: `${title} - ${BRAND_NAME}`,
+        twitterImageAlt: title,
         breadcrumbs: [
           { name: 'Home', url: `${baseUrl}/` },
           { name: 'Contact', url: canonical },
@@ -370,14 +353,14 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
     // Home Page ('/')
     case '/': {
       const canonical = `${baseUrl}/`;
-      const title = `${BRAND_NAME} | Digital Solutions & Web Agency`;
+      const title = `${BRAND_NAME} | Web Development & Digital Agency`;
       const description = `AKorix Digital Solutions builds high-performance web applications, UI/UX designs, e-commerce stores, SEO strategies, and AI automations. Get a free quote today.`;
-      const keywords = CORE_BRAND_KEYWORDS;
+      const imageAlt = `${BRAND_NAME} — Web Development, UI/UX Design, E-Commerce, SEO & AI Automation`;
 
       return {
         title,
         description,
-        keywords,
+        keywords: '',
         canonical,
         ogTitle: title,
         ogDescription: description,
@@ -387,7 +370,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         ogImageWidth: '1200',
         ogImageHeight: '630',
         ogImageType: 'image/png',
-        ogImageAlt: `${title} - ${BRAND_NAME}`,
+        ogImageAlt: imageAlt,
         ogUrl: canonical,
         ogType: 'website',
         ogSiteName: BRAND_NAME,
@@ -395,7 +378,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         twitterTitle: title,
         twitterDescription: description,
         twitterImage: ogImage,
-        twitterImageAlt: `${title} - ${BRAND_NAME}`,
+        twitterImageAlt: imageAlt,
         breadcrumbs: [{ name: 'Home', url: `${baseUrl}/` }],
       };
     }
@@ -405,12 +388,11 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
       const canonical = `${baseUrl}/`;
       const title = `Page Not Found (404) | ${BRAND_NAME}`;
       const description = `The requested page could not be found on ${BRAND_NAME}. Explore our web development, UI/UX design, e-commerce, and digital marketing services.`;
-      const keywords = CORE_BRAND_KEYWORDS;
 
       return {
         title,
         description,
-        keywords,
+        keywords: '',
         canonical,
         noindex: true,
         ogTitle: title,
@@ -421,7 +403,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         ogImageWidth: '1200',
         ogImageHeight: '630',
         ogImageType: 'image/png',
-        ogImageAlt: `${title} - ${BRAND_NAME}`,
+        ogImageAlt: title,
         ogUrl: `${baseUrl}${cleanPath}`,
         ogType: 'website',
         ogSiteName: BRAND_NAME,
@@ -429,7 +411,7 @@ export function getPageSEO(pathname: string, customBaseUrl?: string): PageSEO {
         twitterTitle: title,
         twitterDescription: description,
         twitterImage: ogImage,
-        twitterImageAlt: `${title} - ${BRAND_NAME}`,
+        twitterImageAlt: title,
         breadcrumbs: [{ name: 'Home', url: `${baseUrl}/` }],
       };
     }

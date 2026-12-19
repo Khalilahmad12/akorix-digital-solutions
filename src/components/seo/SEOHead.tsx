@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { getPageSEO, SITE_URL, BRAND_NAME } from './seoData';
+import { getPageSEO, BRAND_NAME } from './seoData';
+import { buildStructuredData } from './structuredData';
 
 interface SEOHeadProps {
   currentPath: string;
@@ -7,7 +8,14 @@ interface SEOHeadProps {
 
 function setMetaTag(name: string, content: string, isProperty: boolean = false) {
   const selector = isProperty ? `meta[property="${name}"]` : `meta[name="${name}"]`;
-  let el = document.querySelector(selector) as HTMLMetaElement | null;
+  const existing = document.querySelectorAll(selector);
+  let el = existing[0] as HTMLMetaElement | undefined;
+
+  // Remove any duplicate tags if present
+  for (let i = 1; i < existing.length; i++) {
+    existing[i].remove();
+  }
+
   if (!el) {
     el = document.createElement('meta');
     if (isProperty) {
@@ -20,14 +28,30 @@ function setMetaTag(name: string, content: string, isProperty: boolean = false) 
   el.setAttribute('content', content);
 }
 
+function removeMetaTag(name: string, isProperty: boolean = false) {
+  const selector = isProperty ? `meta[property="${name}"]` : `meta[name="${name}"]`;
+  document.querySelectorAll(selector).forEach((el) => el.remove());
+}
+
 function setCanonicalTag(url: string) {
-  let el = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+  const existing = document.querySelectorAll('link[rel="canonical"]');
+  let el = existing[0] as HTMLLinkElement | undefined;
+
+  // Remove any duplicate canonical tags if present
+  for (let i = 1; i < existing.length; i++) {
+    existing[i].remove();
+  }
+
   if (!el) {
     el = document.createElement('link');
     el.setAttribute('rel', 'canonical');
     document.head.appendChild(el);
   }
   el.setAttribute('href', url);
+}
+
+function removeCanonicalTag() {
+  document.querySelectorAll('link[rel="canonical"]').forEach((el) => el.remove());
 }
 
 export const SEOHead: React.FC<SEOHeadProps> = ({ currentPath }) => {
@@ -37,9 +61,9 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ currentPath }) => {
     // 1. Title
     document.title = seo.title;
 
-    // 2. Standard Meta Tags
+    // 2. Standard Meta Tags (remove obsolete keywords tag if present)
     setMetaTag('description', seo.description);
-    setMetaTag('keywords', seo.keywords);
+    removeMetaTag('keywords');
     setMetaTag(
       'robots',
       seo.noindex
@@ -48,10 +72,14 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ currentPath }) => {
     );
     setMetaTag('author', BRAND_NAME);
 
-    // 3. Canonical URL
-    setCanonicalTag(seo.canonical);
+    // 3. Canonical URL (omit on noindex / 404 pages so they never point to homepage)
+    if (seo.noindex) {
+      removeCanonicalTag();
+    } else {
+      setCanonicalTag(seo.canonical);
+    }
 
-    // 4. Open Graph Meta Tags
+    // 4. Open Graph Meta Tags (remove redundant og:image:url alias if present)
     setMetaTag('og:site_name', seo.ogSiteName, true);
     setMetaTag('og:locale', 'en_US', true);
     setMetaTag('og:type', seo.ogType, true);
@@ -59,7 +87,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ currentPath }) => {
     setMetaTag('og:description', seo.ogDescription, true);
     setMetaTag('og:url', seo.ogUrl, true);
     setMetaTag('og:image', seo.ogImage, true);
-    setMetaTag('og:image:url', seo.ogImageUrl, true);
+    removeMetaTag('og:image:url', true);
     setMetaTag('og:image:secure_url', seo.ogImageSecureUrl, true);
     setMetaTag('og:image:type', seo.ogImageType, true);
     setMetaTag('og:image:width', seo.ogImageWidth, true);
@@ -74,91 +102,15 @@ export const SEOHead: React.FC<SEOHeadProps> = ({ currentPath }) => {
     setMetaTag('twitter:image:alt', seo.twitterImageAlt);
 
     // 6. JSON-LD Structured Data
-    const graphData: any[] = [
-      // Organization Schema
-      {
-        '@type': 'Organization',
-        '@id': `${SITE_URL}/#organization`,
-        name: BRAND_NAME,
-        alternateName: 'AKorix Digital',
-        url: SITE_URL,
-        logo: {
-          '@type': 'ImageObject',
-          url: `${SITE_URL}/android-chrome-512x512.png`,
-          width: 512,
-          height: 512,
-        },
-        contactPoint: [
-          {
-            '@type': 'ContactPoint',
-            telephone: '+92-346-1764101',
-            contactType: 'customer service',
-            email: 'khalilahmad.developer.@gmail.com',
-            availableLanguage: ['English', 'Urdu'],
-          },
-        ],
-        sameAs: [
-          'https://www.linkedin.com/company/akorix-digital-solutions',
-          'https://www.facebook.com/akorixdigitalsolutions',
-          'https://www.facebook.com/share/1D2aL18vHY/',
-          'https://www.instagram.com/akorixdigitalsolutions/',
-        ],
-      },
-      // WebSite Schema
-      {
-        '@type': 'WebSite',
-        '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: BRAND_NAME,
-        description: 'Digital Solutions Agency - Custom Web Development, UI/UX Design, E-Commerce, SEO, AI Automation',
-        publisher: {
-          '@id': `${SITE_URL}/#organization`,
-        },
-      },
-      // WebPage Schema
-      {
-        '@type': 'WebPage',
-        '@id': `${seo.canonical}#webpage`,
-        url: seo.canonical,
-        name: seo.title,
-        description: seo.description,
-        isPartOf: {
-          '@id': `${SITE_URL}/#website`,
-        },
-        breadcrumb: {
-          '@type': 'BreadcrumbList',
-          itemListElement: seo.breadcrumbs.map((item, index) => ({
-            '@type': 'ListItem',
-            position: index + 1,
-            name: item.name,
-            item: item.url,
-          })),
-        },
-      },
-    ];
+    const structuredDataPayload = buildStructuredData(seo);
 
-    // If on a specific service page, append Service Schema
-    if (seo.schemaType === 'Service' && seo.serviceData) {
-      graphData.push({
-        '@type': 'Service',
-        '@id': `${seo.canonical}#service`,
-        name: seo.serviceData.name,
-        serviceType: seo.serviceData.serviceType,
-        description: seo.serviceData.description,
-        provider: {
-          '@id': `${SITE_URL}/#organization`,
-        },
-        areaServed: 'Worldwide',
-        termsOfService: `${SITE_URL}/contact`,
-      });
+    // Reuse a single JSON-LD script element and remove any duplicate scripts
+    const existingScripts = document.querySelectorAll('script#seo-structured-data');
+    let scriptEl = existingScripts[0] as HTMLScriptElement | undefined;
+    for (let i = 1; i < existingScripts.length; i++) {
+      existingScripts[i].remove();
     }
 
-    const structuredDataPayload = {
-      '@context': 'https://schema.org',
-      '@graph': graphData,
-    };
-
-    let scriptEl = document.getElementById('seo-structured-data') as HTMLScriptElement | null;
     if (!scriptEl) {
       scriptEl = document.createElement('script');
       scriptEl.id = 'seo-structured-data';
